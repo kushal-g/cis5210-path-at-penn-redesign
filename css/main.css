@@ -1,0 +1,207 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+}
+
+.banner {
+  background-color: #8b0000;
+  padding: 3vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.banner img {
+  height: 20px;
+  max-height: 40px;
+}
+
+.dashboard {
+  background-color: #8b0000;
+  color: white;
+  border-bottom-left-radius: 12vw;
+  border-bottom-right-radius: 12vw;
+  padding: 5vw;
+  text-align: center;
+}
+
+.headbar {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.classes {
+  text-align: left;
+  flex: 1 1 40%;
+  font-size: 4vw;
+  margin-left: 40px;
+}
+
+h3 {
+  margin-top: 0;
+  font-size: 15px;
+  margin-bottom: 1vw;
+}
+
+.classes p {
+  margin: 5px 0;
+}
+
+.btns {
+  display: flex;
+  justify-content: center;
+  gap: 5vw;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btns button {
+  background-color: #004080;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 2vw;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.schedule {
+  padding: 5vw;
+  margin-top: 20px;
+}
+
+.schedule h2 {
+  margin-bottom: 3vw;
+  font-size: 4vw;
+  color: #6e6e6e;
+  font-weight: 600;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 3.5vw;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  text-align: center;
+  height: 10vw;
+  font-size: 3.5vw;
+}
+
+th {
+  background-color: #f2f2f2;
+}
+
+.cis1100 {
+  background-color: #e6b3ff;
+  font-weight: bold;
+  color: #8531af;
+  font-size: 10px;
+}
+
+.cis1200 {
+  background-color: #b3f0ff;
+  font-weight: bold;
+  color: #2b6f81;
+  font-size: 10px;
+}
+
+.cis1300 {
+  background-color: #b3c6ff;
+  font-weight: bold;
+  color: #49567d;
+  font-size: 10px;
+}
+
+#pct {
+  font-size: 55px;
+}
+
+@keyframes growProgressBar {
+  0%,
+  33% {
+    --pgPercentage: 0;
+  }
+  100% {
+    --pgPercentage: var(--value);
+  }
+}
+
+@property --pgPercentage {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+div[role="progressbar"] {
+  --size: 8rem;
+  --fg: #fff;
+  --bg: #853535;
+  --pgPercentage: var(--value);
+  animation: growProgressBar 3s 1 forwards;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+      closest-side,
+      #8b0000 80%,
+      transparent 0 99.9%,
+      white 0
+    ),
+    conic-gradient(var(--fg) calc(var(--pgPercentage) * 1%), var(--bg) 0);
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: calc(var(--size) / 4);
+  font-weight: bold;
+  color: var(--fg);
+  margin-left: 10px;
+}
+
+div[role="progressbar"]::before {
+  counter-reset: percentage var(--value);
+  content: counter(percentage) "%";
+}
+
+.days th {
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  border-left: none;
+  border-right: none;
+  background-color: #f9f9f9;
+  color: #8f9098;
+}
+
+table tr:first-child {
+  margin-bottom: 10px;
+}
+
+tr td:first-child {
+  border: none;
+  display: flex;
+  color: #8f9098;
+  font-size: 10px;
+}
+
+.days th:nth-child(2) {
+  border-left: 1px solid #ddd;
+}
+
+.days th:first-child {
+  border: none;
+}
+
+.days th:last-child {
+  border-right: 1px solid #ddd;
+}
+
+.days th {
+  width: 100px;
+}
